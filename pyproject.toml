@@ -26,6 +26,9 @@ dev = [
 [project.gui-scripts]
 ytdownloader = "ytdownloader.__main__:main"
 
+[project.scripts]
+ytdownloader-cli = "ytdownloader.cli:main"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 

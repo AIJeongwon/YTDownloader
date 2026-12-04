@@ -1,4 +1,4 @@
-"""GUI 애플리케이션 진입점입니다."""
+"""GUI와 명령줄 다운로드의 진입점입니다."""
 
 from __future__ import annotations
 
@@ -6,8 +6,12 @@ import sys
 
 
 def main(arguments: list[str] | None = None) -> int:
-    """Qt 애플리케이션을 시작합니다."""
+    """download 명령은 CLI로 전달하고, 그 외에는 Qt 앱을 시작합니다."""
     command_arguments = sys.argv[1:] if arguments is None else arguments
+    if command_arguments[:1] == ["download"]:
+        from .cli import main as cli_main
+
+        return cli_main(command_arguments[1:])
     if command_arguments == ["--version"]:
         from . import __version__
 
